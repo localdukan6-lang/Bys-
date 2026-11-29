@@ -442,10 +442,12 @@ app.post(
     })
 );
 
+
 // ==================================================
 // WORKER REGISTRATION
+// Tata Motors + General Registration
 // One mobile = One registration permanently
-// All fields saved in JSONB
+// All fields saved in PostgreSQL JSONB
 // ==================================================
 
 app.post(
@@ -462,9 +464,68 @@ app.post(
 
         const body = req.body || {};
 
+        // ------------------------------------------
+        // FORM TYPE VALIDATION
+        // ------------------------------------------
+
+        const allowedFormTypes = [
+            "GENERAL",
+            "TATA_PANTNAGAR",
+            "TATA_SANAND",
+            "TATA_PUNE"
+        ];
+
+        const formType = safeText(
+            body.formType || "GENERAL",
+            40
+        ).toUpperCase();
+
+        if (!allowedFormTypes.includes(formType)) {
+            return res.status(400).json({
+                message: "Invalid registration form type."
+            });
+        }
+
+        const locationMap = {
+            GENERAL: "General",
+            TATA_PANTNAGAR: "Pantnagar",
+            TATA_SANAND: "Sanand",
+            TATA_PUNE: "Pune"
+        };
+
+        const recruitmentLocation = locationMap[formType];
+
+        // ------------------------------------------
+        // MOBILE NUMBERS
+        // ------------------------------------------
+
         const mobile = normalizeMobile(body.mobile);
         const whatsapp = normalizeMobile(body.whatsapp);
         const alternateMobile = normalizeMobile(body.alternateMobile);
+
+        // ------------------------------------------
+        // COLLEGE DETAILS
+        // ------------------------------------------
+
+        const collegeName = safeText(
+            body.collegeName,
+            200
+        );
+
+        const rawCollegeContact = safeText(
+            body.collegeContact,
+            30
+        ).toUpperCase();
+
+        let collegeContact = rawCollegeContact;
+
+        if (rawCollegeContact !== "N/A") {
+            collegeContact = normalizeMobile(rawCollegeContact);
+        }
+
+        // ------------------------------------------
+        // REGISTRATION DATA
+        // ------------------------------------------
 
         const data = {
 
@@ -472,6 +533,10 @@ app.post(
                 "WRK" +
                 Date.now().toString().slice(-8) +
                 crypto.randomBytes(3).toString("hex").toUpperCase(),
+
+            // Form Identification
+            formType,
+            recruitmentLocation,
 
             // Personal Details
             name: safeText(body.name, 100),
@@ -505,6 +570,8 @@ app.post(
             otherQualification: safeText(body.otherQualification, 150),
             course: safeText(body.course, 150),
             institute: safeText(body.institute, 200),
+            collegeName,
+            collegeContact,
             passingYear: safeText(body.passingYear, 10),
             percentage: safeText(body.percentage, 20),
 
@@ -532,8 +599,13 @@ app.post(
             status: "Pending"
         };
 
+        // ------------------------------------------
+        // REQUIRED FIELD VALIDATION
+        // ------------------------------------------
+
         if (
             !data.name ||
+            !data.fatherName ||
             !validMobile(data.mobile) ||
             !data.state ||
             !data.district ||
@@ -546,6 +618,32 @@ app.post(
                 message: "Please enter all required details correctly."
             });
         }
+
+        // Tata recruitment forms require college details.
+        if (formType !== "GENERAL") {
+
+            if (!data.collegeName) {
+                return res.status(400).json({
+                    message: "Please enter your College / Institute Name."
+                });
+            }
+
+            if (
+                !data.collegeContact ||
+                (
+                    data.collegeContact !== "N/A" &&
+                    !validMobile(data.collegeContact)
+                )
+            ) {
+                return res.status(400).json({
+                    message: "College contact must be a valid 10 digit Indian mobile number or N/A."
+                });
+            }
+        }
+
+        // ------------------------------------------
+        // OTHER VALIDATIONS
+        // ------------------------------------------
 
         if (
             (data.whatsapp && !validMobile(data.whatsapp)) ||
@@ -574,9 +672,14 @@ app.post(
             });
         }
 
+        // ------------------------------------------
+        // SAVE TO POSTGRESQL
+        // ------------------------------------------
+
         const client = await pool.connect();
 
         try {
+
             await client.query("BEGIN");
 
             const fingerprint = mobileFingerprint(data.mobile);
@@ -587,6 +690,9 @@ app.post(
                 )`,
                 [`worker:${fingerprint}`]
             );
+
+            // Permanent duplicate protection:
+            // One mobile = One worker registration.
 
             const dedupResult = await client.query(`
                 INSERT INTO form_dedup (
@@ -600,6 +706,7 @@ app.post(
             `, [fingerprint]);
 
             if (dedupResult.rowCount === 0) {
+
                 await client.query("ROLLBACK");
 
                 return res.status(409).json({
@@ -608,28 +715,40 @@ app.post(
                 });
             }
 
+            // Save complete registration in sync_queue.
+            // Office Sync will receive all these fields.
+
             await client.query(`
-                INSERT INTO sync_queue (record_type, payload)
+                INSERT INTO sync_queue (
+                    record_type,
+                    payload
+                )
                 VALUES ('worker', $1::jsonb)
             `, [JSON.stringify(data)]);
 
             await client.query("COMMIT");
 
-            res.status(201).json({
+            return res.status(201).json({
                 success: true,
                 message: "Worker registration submitted successfully.",
-                registrationId: data.registrationId
+                registrationId: data.registrationId,
+                formType: data.formType,
+                recruitmentLocation: data.recruitmentLocation
             });
 
         } catch (error) {
+
             await client.query("ROLLBACK");
             throw error;
 
         } finally {
+
             client.release();
         }
     })
 );
+                                  
+            
 
 // ==================================================
 // PUBLIC JOB LIST
