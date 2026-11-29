@@ -233,6 +233,31 @@ async function initializeDatabase() {
                 mobile_hash
             )
         );
+
+        -- Each Office computer has a unique identity.
+        CREATE TABLE IF NOT EXISTS office_devices (
+            device_id VARCHAR(80) PRIMARY KEY,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+
+        -- Records delivered to each individual computer.
+        CREATE TABLE IF NOT EXISTS office_sync_deliveries (
+            device_id VARCHAR(80) NOT NULL
+                REFERENCES office_devices(device_id)
+                ON DELETE CASCADE,
+
+            queue_id BIGINT NOT NULL
+                REFERENCES sync_queue(id)
+                ON DELETE CASCADE,
+
+            delivered_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+            PRIMARY KEY (device_id, queue_id)
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_office_deliveries_queue
+        ON office_sync_deliveries(queue_id);
     `);
 
     // Migrate existing records into permanent duplicate protection.
@@ -278,6 +303,7 @@ async function initializeDatabase() {
     }
 
     console.log("PostgreSQL tables initialized.");
+    console.log("Office device tracking initialized.");
     console.log("Existing duplicate fingerprints migrated:", migrated);
 }
 
@@ -506,7 +532,6 @@ app.post(
             status: "Pending"
         };
 
-        // Required field validation
         if (
             !data.name ||
             !validMobile(data.mobile) ||
@@ -794,7 +819,6 @@ app.post(
                 Date.now().toString().slice(-8) +
                 crypto.randomBytes(3).toString("hex").toUpperCase();
 
-            // Save all application fields.
             const payload = {
                 applicationId,
                 jobId: job._id,
@@ -1033,7 +1057,8 @@ app.get(
 );
 
 // ==================================================
-// OFFICE: FETCH UNSYNCED RECORDS
+// OFFICE: FETCH RECORDS PER DEVICE
+// Each computer receives its own 6-month records
 // ==================================================
 
 app.get(
@@ -1041,25 +1066,62 @@ app.get(
     officeAuth,
     asyncHandler(async (req, res) => {
 
+        const deviceId = safeText(req.query.device_id, 80);
+
+        if (!/^[A-Za-z0-9_-]{8,80}$/.test(deviceId)) {
+            return res.status(400).json({
+                message: "Valid Office Device ID is required."
+            });
+        }
+
         const limit = Math.min(
             Math.max(parseInt(req.query.limit, 10) || 100, 1),
             500
         );
 
+        // Register or update this computer.
+        await pool.query(`
+            INSERT INTO office_devices (
+                device_id,
+                last_seen_at
+            )
+            VALUES ($1, NOW())
+
+            ON CONFLICT (device_id)
+            DO UPDATE SET last_seen_at = NOW()
+        `, [deviceId]);
+
+        // Fetch records not yet delivered to this computer.
         const result = await pool.query(`
-            SELECT id, record_type, payload, created_at
-            FROM sync_queue
-            WHERE
-                record_type NOT IN ('worker', 'application')
-                OR (
-                    record_type IN ('worker', 'application')
-                    AND synced_at IS NULL
-                )
-            ORDER BY id ASC
-            LIMIT $1
-        `, [limit]);
+            SELECT
+                q.id,
+                q.record_type,
+                q.payload,
+                q.created_at
+
+            FROM sync_queue q
+
+            WHERE q.record_type IN ('worker', 'application')
+
+              AND q.created_at >=
+                  NOW() - INTERVAL '6 months'
+
+              AND NOT EXISTS (
+                  SELECT 1
+                  FROM office_sync_deliveries d
+                  WHERE d.device_id = $1
+                    AND d.queue_id = q.id
+              )
+
+            ORDER BY q.id ASC
+            LIMIT $2
+        `, [deviceId, limit]);
 
         res.json({
+            success: true,
+            deviceId,
+            totalRecords: result.rowCount,
+
             records: result.rows.map(row => ({
                 id: String(row.id),
                 type: row.record_type,
@@ -1071,8 +1133,8 @@ app.get(
 );
 
 // ==================================================
-// OFFICE: ACKNOWLEDGE SAVED RECORDS
-// Mark synced, do not delete
+// OFFICE: ACKNOWLEDGE SAVED RECORDS PER DEVICE
+// Mark delivered to this computer, never delete
 // ==================================================
 
 app.post(
@@ -1080,7 +1142,18 @@ app.post(
     officeAuth,
     asyncHandler(async (req, res) => {
 
+        const deviceId = safeText(
+            req.body?.deviceId,
+            80
+        );
+
         const ids = req.body?.ids;
+
+        if (!/^[A-Za-z0-9_-]{8,80}$/.test(deviceId)) {
+            return res.status(400).json({
+                message: "Valid Office Device ID is required."
+            });
+        }
 
         if (
             !Array.isArray(ids) ||
@@ -1100,11 +1173,61 @@ app.post(
         try {
             await client.query("BEGIN");
 
+            // Register or update this computer.
+            await client.query(`
+                INSERT INTO office_devices (
+                    device_id,
+                    last_seen_at
+                )
+                VALUES ($1, NOW())
+
+                ON CONFLICT (device_id)
+                DO UPDATE SET last_seen_at = NOW()
+            `, [deviceId]);
+
+            // Mark records delivered to this computer.
+            const deliveryResult = await client.query(`
+                INSERT INTO office_sync_deliveries (
+                    device_id,
+                    queue_id
+                )
+
+                SELECT
+                    $1,
+                    q.id
+
+                FROM sync_queue q
+
+                WHERE q.id = ANY($2::bigint[])
+                  AND q.record_type IN (
+                      'worker',
+                      'application'
+                  )
+                  AND q.created_at >=
+                      NOW() - INTERVAL '6 months'
+
+                ON CONFLICT (device_id, queue_id)
+                DO NOTHING
+
+                RETURNING queue_id
+            `, [deviceId, uniqueIds]);
+
+            // Keep the existing global synced_at field.
+            // It is no longer used to decide which device gets records.
             const result = await client.query(`
                 UPDATE sync_queue
-                SET synced_at = COALESCE(synced_at, NOW())
+
+                SET synced_at = COALESCE(
+                    synced_at,
+                    NOW()
+                )
+
                 WHERE id = ANY($1::bigint[])
-                  AND record_type IN ('worker', 'application')
+                  AND record_type IN (
+                      'worker',
+                      'application'
+                  )
+
                 RETURNING id, record_type
             `, [uniqueIds]);
 
@@ -1119,10 +1242,20 @@ app.post(
             ).length;
 
             res.json({
-                message: "Acknowledgement processed successfully.",
+                success: true,
+
+                message: "Device acknowledgement processed successfully.",
+
+                deviceId,
+
                 workersMarkedSynced,
                 applicationsMarkedSynced,
+
                 totalRecordsMarkedSynced: result.rowCount,
+
+                newlyDeliveredToThisDevice:
+                    deliveryResult.rowCount,
+
                 cloudDeletion: "After 6 months"
             });
 
@@ -1210,8 +1343,10 @@ async function startServer() {
             console.log("Worker Duplicate Protection: Permanent");
             console.log("Application Duplicate Protection: Per Job, Permanent");
 
-            console.log("Worker ACK: Mark Synced, Do Not Delete");
-            console.log("Application ACK: Mark Synced, Do Not Delete");
+            console.log("Office Per-Computer Sync: Enabled");
+
+            console.log("Worker ACK: Device Delivery, Do Not Delete");
+            console.log("Application ACK: Device Delivery, Do Not Delete");
         });
 
         // Run retention cleanup every hour.
