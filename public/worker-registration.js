@@ -9,6 +9,16 @@ document.getElementById("year").textContent =
     new Date().getFullYear();
 
 // --------------------------------------------------
+// FORM TYPE
+// --------------------------------------------------
+
+function getFormType() {
+    const type = form.elements.namedItem("formType");
+
+    return type ? String(type.value).trim() : "GENERAL";
+}
+
+// --------------------------------------------------
 // MESSAGE
 // --------------------------------------------------
 
@@ -37,6 +47,7 @@ function getValue(...ids) {
                 const selected = form.querySelector(
                     `input[name="${id}"]:checked`
                 );
+
                 return selected ? selected.value.trim() : "";
             }
 
@@ -47,8 +58,10 @@ function getValue(...ids) {
     return "";
 }
 
-// Collect all named form controls as a safety net.
-// This helps retain additional fields added to the HTML later.
+// --------------------------------------------------
+// COLLECT ALL FORM FIELDS
+// --------------------------------------------------
+
 function collectFormFields() {
     const fields = {};
 
@@ -57,12 +70,18 @@ function collectFormFields() {
 
         if (element.type === "checkbox") {
             fields[element.name] = element.checked;
+
         } else if (element.type === "radio") {
             if (element.checked) {
                 fields[element.name] = element.value;
             }
-        } else if (element.type !== "submit" && element.type !== "button") {
-            fields[element.name] = String(element.value || "").trim();
+
+        } else if (
+            element.type !== "submit" &&
+            element.type !== "button"
+        ) {
+            fields[element.name] =
+                String(element.value || "").trim();
         }
     }
 
@@ -92,84 +111,97 @@ function validMobile(value) {
 }
 
 // --------------------------------------------------
-// FORM DATA
+// BUILD REGISTRATION DATA
 // --------------------------------------------------
 
 function buildRegistrationData() {
+
     const mobile = cleanNumber(getValue("mobile"));
+
     const whatsapp = cleanNumber(getValue("whatsapp"));
+
     const alternateMobile = cleanNumber(
         getValue("alternateMobile")
     );
 
-    const data = {
-        // Existing fields - backward compatibility
-        name: getValue("name"),
-        mobile: mobile,
-        whatsapp: whatsapp,
-        email: getValue("email"),
-        state: getValue("state"),
-        district: getValue("district"),
-        address: getValue("address"),
-        qualification: getValue("qualification"),
-        experience: getValue("experience"),
-        workType: getValue("workType"),
-        message: getValue("message"),
+    const formType = getFormType();
 
-        // Personal details
+    const data = {
+
+        // FORM IDENTIFICATION
+        formType: formType,
+        recruitmentLocation:
+            formType === "TATA_PANTNAGAR" ? "Pantnagar" :
+            formType === "TATA_SANAND" ? "Sanand" :
+            formType === "TATA_PUNE" ? "Pune" : "General",
+
+        // PERSONAL INFORMATION
+        name: getValue("name"),
         fatherName: getValue("fatherName"),
         motherName: getValue("motherName"),
         dob: getValue("dob"),
         gender: getValue("gender"),
+        otherGender: getValue("otherGender"),
         maritalStatus: getValue("maritalStatus"),
+        otherMaritalStatus: getValue("otherMaritalStatus"),
         category: getValue("category"),
-        otherCategory: getValue("otherCategory", "categoryOther"),
+        otherCategory: getValue("otherCategory"),
         nationality: getValue("nationality"),
 
-        // Contact details
+        // CONTACT INFORMATION
+        mobile: mobile,
+        whatsapp: whatsapp,
         alternateMobile: alternateMobile,
+        email: getValue("email"),
 
-        // Address details
+        // ADDRESS INFORMATION
         country: getValue("country"),
+        state: getValue("state"),
+        district: getValue("district"),
         city: getValue("city"),
         tehsil: getValue("tehsil"),
         postOffice: getValue("postOffice"),
         pincode: getValue("pincode"),
+        address: getValue("address"),
 
-        // Education details
-        otherQualification: getValue(
-            "otherQualification",
-            "qualificationOther"
-        ),
+        // EDUCATION INFORMATION
+        qualification: getValue("qualification"),
+        otherQualification: getValue("otherQualification"),
         course: getValue("course"),
         institute: getValue("institute"),
+
+        // NEW COLLEGE INFORMATION
+        collegeName: getValue("collegeName"),
+        collegeContact: getValue("collegeContact"),
+
         passingYear: getValue("passingYear"),
         percentage: getValue("percentage"),
 
-        // Work experience details
+        // WORK EXPERIENCE
+        experience: getValue("experience"),
         employmentStatus: getValue("employmentStatus"),
         company: getValue("company"),
         designation: getValue("designation"),
         industry: getValue("industry"),
-        otherIndustry: getValue("otherIndustry", "industryOther"),
+        otherIndustry: getValue("otherIndustry"),
 
-        // Job preferences
-        otherWorkType: getValue("otherWorkType", "workTypeOther"),
+        // JOB PREFERENCE
+        workType: getValue("workType"),
+        otherWorkType: getValue("otherWorkType"),
         preferredLocation: getValue("preferredLocation"),
         expectedSalary: getValue("expectedSalary"),
         preferredShift: getValue("preferredShift"),
         relocation: getValue("relocation"),
 
-        // Skills and additional information
+        // ADDITIONAL INFORMATION
         skills: getValue("skills"),
+        message: getValue("message"),
 
         consent: Boolean(
             document.getElementById("consent")?.checked
         )
     };
 
-    // Retain any additional named fields from the HTML form.
-    // Explicit fields above take priority.
     return {
         ...collectFormFields(),
         ...data
@@ -182,16 +214,22 @@ function buildRegistrationData() {
 
 let isSubmitting = false;
 
-form.addEventListener("submit", async function (e) {
+form.addEventListener("submit", async function(e) {
+
     e.preventDefault();
 
     if (isSubmitting) return;
 
     showMessage("", "");
 
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
     const data = buildRegistrationData();
 
-    // Validate mobile
+    // MOBILE VALIDATION
     if (!validMobile(data.mobile)) {
         showMessage(
             "कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।",
@@ -200,7 +238,6 @@ form.addEventListener("submit", async function (e) {
         return;
     }
 
-    // Validate WhatsApp
     if (data.whatsapp && !validMobile(data.whatsapp)) {
         showMessage(
             "कृपया सही WhatsApp नंबर दर्ज करें।",
@@ -209,7 +246,6 @@ form.addEventListener("submit", async function (e) {
         return;
     }
 
-    // Validate alternate mobile
     if (
         data.alternateMobile &&
         !validMobile(data.alternateMobile)
@@ -221,15 +257,35 @@ form.addEventListener("submit", async function (e) {
         return;
     }
 
-    // Required fields
+    // COLLEGE CONTACT VALIDATION
+    const collegeContact = String(
+        data.collegeContact || ""
+    ).trim();
+
+    if (
+        collegeContact &&
+        collegeContact.toUpperCase() !== "N/A" &&
+        !validMobile(cleanNumber(collegeContact))
+    ) {
+        showMessage(
+            "College Contact Number में सही 10 अंकों का नंबर या N/A लिखें।",
+            "error"
+        );
+        return;
+    }
+
+    // REQUIRED FIELDS
     if (
         !data.name ||
+        !data.fatherName ||
         !data.state ||
         !data.district ||
         !data.address ||
         !data.qualification ||
         !data.experience ||
-        !data.workType
+        !data.workType ||
+        !data.collegeName ||
+        !data.collegeContact
     ) {
         showMessage(
             "कृपया सभी जरूरी जानकारी भरें।",
@@ -238,7 +294,6 @@ form.addEventListener("submit", async function (e) {
         return;
     }
 
-    // Consent
     if (!data.consent) {
         showMessage(
             "कृपया फॉर्म जमा करने से पहले पुष्टि स्वीकार करें।",
@@ -247,19 +302,38 @@ form.addEventListener("submit", async function (e) {
         return;
     }
 
-    // Disable repeated submissions
+    // CHECK FORM TYPE
+    const allowedTypes = [
+        "TATA_PANTNAGAR",
+        "TATA_SANAND",
+        "TATA_PUNE",
+        "GENERAL"
+    ];
+
+    if (!allowedTypes.includes(data.formType)) {
+        showMessage(
+            "Form Type सही नहीं है। कृपया सही Registration Form खोलें।",
+            "error"
+        );
+        return;
+    }
+
     isSubmitting = true;
+
     submitBtn.disabled = true;
     submitBtn.textContent = "Submitting...";
 
     try {
+
         const response = await fetch(
             `${API}/api/workers/register`,
             {
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json"
                 },
+
                 body: JSON.stringify(data)
             }
         );
@@ -272,17 +346,17 @@ form.addEventListener("submit", async function (e) {
             result = {};
         }
 
-        // Duplicate registration
+        // DUPLICATE REGISTRATION
         if (response.status === 409) {
             showMessage(
                 result.message ||
-                "आपका Worker Registration पहले से मौजूद है। एक मोबाइल नंबर से केवल एक Registration किया जा सकता है।",
+                "इस मोबाइल नंबर से Registration पहले से मौजूद है।",
                 "error"
             );
             return;
         }
 
-        // Other server errors
+        // SERVER ERROR
         if (!response.ok) {
             showMessage(
                 result.message ||
@@ -292,7 +366,7 @@ form.addEventListener("submit", async function (e) {
             return;
         }
 
-        // Success
+        // SUCCESS
         showMessage(
             `Registration सफलतापूर्वक जमा हो गया। Registration ID: ${result.registrationId || ""}`,
             "success"
@@ -300,7 +374,15 @@ form.addEventListener("submit", async function (e) {
 
         form.reset();
 
+        // Restore default date and other-field states
+        document.querySelectorAll(
+            "#workerForm select"
+        ).forEach(select => {
+            select.dispatchEvent(new Event("change"));
+        });
+
     } catch (error) {
+
         console.error("Worker Registration Error:", error);
 
         showMessage(
@@ -309,7 +391,9 @@ form.addEventListener("submit", async function (e) {
         );
 
     } finally {
+
         isSubmitting = false;
+
         submitBtn.disabled = false;
         submitBtn.textContent = "Submit Registration";
     }
