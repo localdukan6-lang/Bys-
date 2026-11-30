@@ -10,7 +10,9 @@ const formMessage = document.getElementById("formMessage");
 // --------------------------------------------------
 
 if (!form || !submitBtn || !formMessage) {
+
     console.error("Worker Registration Form elements not found.");
+
 } else {
 
     const yearElement = document.getElementById("year");
@@ -24,6 +26,7 @@ if (!form || !submitBtn || !formMessage) {
     // --------------------------------------------------
 
     function getFormType() {
+
         const type = form.elements.namedItem("formType");
 
         const value = type
@@ -38,9 +41,11 @@ if (!form || !submitBtn || !formMessage) {
     // --------------------------------------------------
 
     function showMessage(message, type) {
+
         formMessage.textContent = message;
         formMessage.className = type;
         formMessage.style.display = message ? "block" : "none";
+
     }
 
     // --------------------------------------------------
@@ -107,6 +112,7 @@ if (!form || !submitBtn || !formMessage) {
 
                 fields[element.name] =
                     String(element.value || "").trim();
+
             }
         }
 
@@ -133,7 +139,9 @@ if (!form || !submitBtn || !formMessage) {
     }
 
     function validMobile(value) {
+
         return /^[6-9]\d{9}$/.test(String(value || ""));
+
     }
 
     // --------------------------------------------------
@@ -153,13 +161,16 @@ if (!form || !submitBtn || !formMessage) {
         const formType = getFormType();
 
         const locationMap = {
+
             GENERAL: "General",
             TATA_PANTNAGAR: "Pantnagar",
             TATA_SANAND: "Sanand",
             TATA_PUNE: "Pune"
+
         };
 
-        const rawCollegeContact = getValue("collegeContact");
+        const rawCollegeContact =
+            getValue("collegeContact");
 
         const collegeContact =
             rawCollegeContact.toUpperCase() === "N/A"
@@ -169,12 +180,14 @@ if (!form || !submitBtn || !formMessage) {
         const data = {
 
             // FORM IDENTIFICATION
+
             formType: formType,
 
             recruitmentLocation:
                 locationMap[formType] || "General",
 
             // PERSONAL INFORMATION
+
             name: getValue("name"),
             fatherName: getValue("fatherName"),
             motherName: getValue("motherName"),
@@ -188,12 +201,14 @@ if (!form || !submitBtn || !formMessage) {
             nationality: getValue("nationality"),
 
             // CONTACT INFORMATION
+
             mobile: mobile,
             whatsapp: whatsapp,
             alternateMobile: alternateMobile,
             email: getValue("email"),
 
             // ADDRESS INFORMATION
+
             country: getValue("country"),
             state: getValue("state"),
             district: getValue("district"),
@@ -204,27 +219,34 @@ if (!form || !submitBtn || !formMessage) {
             address: getValue("address"),
 
             // EDUCATION INFORMATION
+
             qualification: getValue("qualification"),
             otherQualification: getValue("otherQualification"),
             course: getValue("course"),
             institute: getValue("institute"),
 
             // COLLEGE INFORMATION
+
             collegeName: getValue("collegeName"),
             collegeContact: collegeContact,
-
             passingYear: getValue("passingYear"),
             percentage: getValue("percentage"),
 
             // WORK EXPERIENCE
+            // Optional fields supported for older forms
+
             experience: getValue("experience"),
             employmentStatus: getValue("employmentStatus"),
             company: getValue("company"),
             designation: getValue("designation"),
+
+            // INDUSTRY INFORMATION
+
             industry: getValue("industry"),
             otherIndustry: getValue("otherIndustry"),
 
             // JOB PREFERENCE
+
             workType: getValue("workType"),
             otherWorkType: getValue("otherWorkType"),
             preferredLocation: getValue("preferredLocation"),
@@ -233,13 +255,16 @@ if (!form || !submitBtn || !formMessage) {
             relocation: getValue("relocation"),
 
             // ADDITIONAL INFORMATION
+
             skills: getValue("skills"),
             message: getValue("message"),
 
             // CONSENT
+
             consent: Boolean(
                 document.getElementById("consent")?.checked
             )
+
         };
 
         return {
@@ -267,8 +292,10 @@ if (!form || !submitBtn || !formMessage) {
         // ----------------------------------------------
 
         if (!form.checkValidity()) {
+
             form.reportValidity();
             return;
+
         }
 
         const data = buildRegistrationData();
@@ -278,10 +305,12 @@ if (!form || !submitBtn || !formMessage) {
         // ----------------------------------------------
 
         const allowedTypes = [
+
             "GENERAL",
             "TATA_PANTNAGAR",
             "TATA_SANAND",
             "TATA_PUNE"
+
         ];
 
         if (!allowedTypes.includes(data.formType)) {
@@ -336,14 +365,20 @@ if (!form || !submitBtn || !formMessage) {
         // ----------------------------------------------
 
         if (
+
             !data.name ||
             !data.fatherName ||
+            !data.dob ||
+            !data.gender ||
             !data.state ||
             !data.district ||
+            !data.city ||
+            !data.pincode ||
             !data.address ||
             !data.qualification ||
-            !data.experience ||
+            !data.collegeName ||
             !data.workType
+
         ) {
 
             showMessage(
@@ -356,7 +391,6 @@ if (!form || !submitBtn || !formMessage) {
 
         // ----------------------------------------------
         // COLLEGE VALIDATION
-        // Tata forms only
         // ----------------------------------------------
 
         if (data.formType !== "GENERAL") {
@@ -382,8 +416,10 @@ if (!form || !submitBtn || !formMessage) {
             }
 
             if (
+
                 data.collegeContact !== "N/A" &&
                 !validMobile(data.collegeContact)
+
             ) {
 
                 showMessage(
@@ -400,8 +436,10 @@ if (!form || !submitBtn || !formMessage) {
         // ----------------------------------------------
 
         if (
+
             data.email &&
             !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)
+
         ) {
 
             showMessage(
@@ -416,10 +454,7 @@ if (!form || !submitBtn || !formMessage) {
         // PINCODE VALIDATION
         // ----------------------------------------------
 
-        if (
-            data.pincode &&
-            !/^\d{6}$/.test(data.pincode)
-        ) {
+        if (!/^\d{6}$/.test(data.pincode)) {
 
             showMessage(
                 "कृपया सही 6 अंकों का PIN Code दर्ज करें।",
@@ -427,6 +462,59 @@ if (!form || !submitBtn || !formMessage) {
             );
 
             return;
+        }
+
+        // ----------------------------------------------
+        // DOB VALIDATION
+        // ----------------------------------------------
+
+        if (data.dob) {
+
+            const dobDate = new Date(data.dob + "T00:00:00");
+
+            if (
+                Number.isNaN(dobDate.getTime()) ||
+                dobDate > new Date()
+            ) {
+
+                showMessage(
+                    "कृपया सही Date of Birth दर्ज करें।",
+                    "error"
+                );
+
+                return;
+            }
+        }
+
+        // ----------------------------------------------
+        // OTHER FIELD VALIDATION
+        // ----------------------------------------------
+
+        const otherChecks = [
+
+            ["gender", "otherGender", "Gender"],
+            ["maritalStatus", "otherMaritalStatus", "Marital Status"],
+            ["category", "otherCategory", "Category"],
+            ["qualification", "otherQualification", "Qualification"],
+            ["industry", "otherIndustry", "Industry"],
+            ["workType", "otherWorkType", "Work Type"]
+
+        ];
+
+        for (const [selectName, otherName, label] of otherChecks) {
+
+            if (
+                getValue(selectName) === "Other" &&
+                !getValue(otherName)
+            ) {
+
+                showMessage(
+                    `कृपया Other ${label} दर्ज करें।`,
+                    "error"
+                );
+
+                return;
+            }
         }
 
         // ----------------------------------------------
@@ -470,9 +558,13 @@ if (!form || !submitBtn || !formMessage) {
             let result = {};
 
             try {
+
                 result = await response.json();
+
             } catch {
+
                 result = {};
+
             }
 
             // ------------------------------------------
@@ -498,7 +590,7 @@ if (!form || !submitBtn || !formMessage) {
 
                 showMessage(
                     result.message ||
-                    "Registration जमा नहीं हो पाया। कृपया दोबारा प्रयास करें।",
+                    `Registration जमा नहीं हो पाया। Error: ${response.status}`,
                     "error"
                 );
 
@@ -510,17 +602,22 @@ if (!form || !submitBtn || !formMessage) {
             // ------------------------------------------
 
             showMessage(
-                `Registration सफलतापूर्वक जमा हो गया। Registration ID: ${result.registrationId || ""}`,
+                `Registration सफलतापूर्वक जमा हो गया। Registration ID: ${result.registrationId || "Received"}`,
                 "success"
             );
 
             form.reset();
 
-            // Restore select / other-field states
+            // ------------------------------------------
+            // RESTORE CONDITIONAL FIELDS
+            // ------------------------------------------
+
             form.querySelectorAll("select").forEach(select => {
+
                 select.dispatchEvent(
                     new Event("change", { bubbles: true })
                 );
+
             });
 
         } catch (error) {
@@ -541,6 +638,9 @@ if (!form || !submitBtn || !formMessage) {
 
             submitBtn.disabled = false;
             submitBtn.textContent = "Submit Registration";
+
         }
+
     });
+
 }
