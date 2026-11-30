@@ -553,6 +553,43 @@ maxlength="20" placeholder="Example: 75% or 8.2 CGPA">
 
 </div>
 
+<!-- =========================================
+     6. ADDITIONAL DETAILS
+========================================= -->
+
+<h3>6. Additional Details</h3>
+
+<div class="form-group">
+    <label for="aadhaar">Aadhaar Number *</label>
+    <input
+        type="text"
+        id="aadhaar"
+        name="aadhaar"
+        placeholder="Enter 12-digit Aadhaar Number"
+        maxlength="12"
+        minlength="12"
+        inputmode="numeric"
+        pattern="[0-9]{12}"
+        autocomplete="off"
+        required
+    >
+    <small>Enter your 12-digit Aadhaar number.</small>
+</div>
+
+<div class="form-group">
+    <label for="gateReachingTime">Gate Reaching Time *</label>
+
+    <select
+        id="gateReachingTime"
+        name="gateReachingTime"
+        required
+    >
+        <option value="">Select Gate Reaching Time</option>
+        <option value="08:00 AM">8:00 AM</option>
+        <option value="08:30 AM">8:30 AM</option>
+    </select>
+</div>
+
 <!-- 5 INDUSTRY INFORMATION -->
 
 <h3>5. Industry Information</h3>
