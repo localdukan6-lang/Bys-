@@ -561,6 +561,7 @@ maxlength="20" placeholder="Example: 75% or 8.2 CGPA">
 
 <div class="field">
     <label for="aadhaar">Aadhaar Number *</label>
+
     <input
         type="text"
         id="aadhaar"
@@ -573,28 +574,29 @@ maxlength="20" placeholder="Example: 75% or 8.2 CGPA">
         autocomplete="off"
         required
     >
-    
+
+    <small>आपका Aadhaar नंबर सुरक्षित रखने के लिए encrypted रूप में संग्रहित किया जाएगा।</small>
 </div>
 
 
 <!-- INTERVIEW REPORTING TIME - TOP OF FORM -->
 
+<form id="workerForm">
+
+<!-- INTERVIEW REPORTING TIME -->
 <div class="field">
     <label for="gateReachingTime">
         इंटरव्यू के लिए TATA के गेट नंबर 6 पर पहुंचने का समय चुनें *
     </label>
 
-    <select
-        id="gateReachingTime"
-        name="gateReachingTime"
-        required
-    >
+    <select id="gateReachingTime" name="gateReachingTime" required>
         <option value="">-- पहुंचने का समय चुनें --</option>
         <option value="08:00 AM">8:00 AM</option>
         <option value="08:30 AM">8:30 AM</option>
     </select>
 </div>
 
+<input type="hidden" name="formType" value="TATA_PANTNAGAR">
 
 <!-- 5 INDUSTRY INFORMATION -->
 
