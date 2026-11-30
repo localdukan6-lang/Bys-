@@ -548,6 +548,8 @@ app.post(
             category: safeText(body.category, 50),
             otherCategory: safeText(body.otherCategory, 100),
             nationality: safeText(body.nationality, 60),
+            
+            aadhaar: aadhaar,
 
             // Contact Details
             mobile,
