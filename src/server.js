@@ -463,6 +463,15 @@ app.post(
     asyncHandler(async (req, res) => {
 
         const body = req.body || {};
+        // AADHAAR VALIDATION
+
+        const aadhaar = String(body.aadhaar || "").trim();
+
+        if (!/^\d{12}$/.test(aadhaar)) {
+          return res.status(400).json({
+          message: "Please enter a valid 12 digit Aadhaar number."
+        });
+     }
 
         // ------------------------------------------
         // FORM TYPE VALIDATION
