@@ -7,19 +7,229 @@
 <title>Tata Motors Sanand Registration | BYS ASSOCIATE JOB</title>
 <meta name="description" content="Tata Motors Sanand Worker Registration 2026">
 <link rel="stylesheet" href="worker-registration.css">
+
 <style>
-.recruitment-banner{background:linear-gradient(135deg,#071b35,#123e68,#087c83);color:white;padding:25px;border-radius:16px;margin-bottom:25px;box-shadow:0 10px 25px #0002;line-height:1.8}
-.recruitment-banner h1{font-size:27px;line-height:1.4;margin:15px 0}
-.recruitment-banner h2{font-size:20px;color:white}
-.recruitment-banner h3{color:#b9f5eb;margin-top:20px}
-.recruitment-banner ul{padding-left:22px}
-.recruitment-banner li{margin:5px 0}
-.recruitment-banner .salary{background:#ffffff18;border:1px solid #ffffff55;border-radius:12px;padding:16px;margin:15px 0}
-.recruitment-banner .amount{font-size:32px;font-weight:800;color:#a7f3d0}
-.recruitment-banner .warning{background:#fff3cd;color:#795000;padding:13px;border-radius:9px;margin-top:15px}
-.recruitment-banner .contact{background:#e9fff1;color:#126333;padding:15px;border-radius:10px;margin-top:18px;font-weight:bold}
-@media(max-width:600px){.recruitment-banner{padding:17px}.recruitment-banner h1{font-size:22px}}
+/* =========================================
+   PREMIUM RECRUITMENT BANNER
+========================================= */
+
+.recruitment-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 90% 5%, #14b8a633, transparent 30%),
+        radial-gradient(circle at 0% 100%, #3b82f633, transparent 35%),
+        linear-gradient(135deg, #071426 0%, #102f50 50%, #075b64 100%);
+    color: #f8fafc;
+    padding: 32px;
+    border-radius: 22px;
+    margin: 25px 0;
+    border: 1px solid #ffffff25;
+    box-shadow:
+        0 18px 45px rgba(2, 12, 27, 0.22),
+        inset 0 1px 0 #ffffff20;
+    line-height: 1.85;
+    font-family: inherit;
+}
+
+/* Decorative circles */
+
+.recruitment-banner::before,
+.recruitment-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.recruitment-banner::before {
+    width: 220px;
+    height: 220px;
+    right: -75px;
+    top: -95px;
+    border: 1px solid #ffffff20;
+    box-shadow: 0 0 0 25px #ffffff08,
+                0 0 0 50px #ffffff05;
+}
+
+.recruitment-banner::after {
+    width: 130px;
+    height: 130px;
+    left: -65px;
+    bottom: -65px;
+    background: #14b8a610;
+}
+
+/* Headings */
+
+.recruitment-banner h1 {
+    font-size: clamp(23px, 4vw, 34px);
+    line-height: 1.35;
+    font-weight: 850;
+    letter-spacing: -0.6px;
+    margin: 15px 0;
+    color: #ffffff;
+}
+
+.recruitment-banner h2 {
+    font-size: 21px;
+    font-weight: 750;
+    color: #ffffff;
+    margin: 22px 0 12px;
+}
+
+.recruitment-banner h3 {
+    font-size: 17px;
+    font-weight: 750;
+    color: #99f6e4;
+    margin: 23px 0 10px;
+}
+
+.recruitment-banner p {
+    color: #e2eaf3;
+    margin: 9px 0;
+}
+
+/* Lists */
+
+.recruitment-banner ul {
+    padding-left: 23px;
+    margin: 10px 0;
+}
+
+.recruitment-banner li {
+    color: #e5edf7;
+    padding-left: 4px;
+    margin: 8px 0;
+}
+
+.recruitment-banner li::marker {
+    color: #5eead4;
+}
+
+/* Salary card */
+
+.recruitment-banner .salary {
+    position: relative;
+    background: linear-gradient(
+        120deg,
+        #ffffff18,
+        #ffffff08
+    );
+    border: 1px solid #ffffff35;
+    border-radius: 17px;
+    padding: 22px;
+    margin: 22px 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 #ffffff20;
+}
+
+.recruitment-banner .amount {
+    display: block;
+    font-size: clamp(29px, 5vw, 42px);
+    font-weight: 900;
+    line-height: 1.3;
+    color: #a7f3d0;
+    letter-spacing: -1px;
+    margin: 8px 0;
+    text-shadow: 0 3px 18px #34d39935;
+}
+
+/* Warning box */
+
+.recruitment-banner .warning {
+    background: linear-gradient(135deg, #fff7d6, #ffedb5);
+    color: #754900;
+    padding: 16px 18px;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px #00000012;
+}
+
+.recruitment-banner .warning strong {
+    color: #78350f;
+}
+
+/* Contact box */
+
+.recruitment-banner .contact {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    color: #14532d;
+    padding: 19px;
+    border-radius: 15px;
+    margin-top: 22px;
+    font-weight: 750;
+    border: 1px solid #86efac;
+    box-shadow: 0 8px 20px #00000015;
+}
+
+.recruitment-banner .contact a {
+    color: #047857;
+    font-weight: 850;
+    text-decoration: none;
+}
+
+.recruitment-banner .contact a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .recruitment-banner {
+        padding: 20px 17px;
+        border-radius: 17px;
+        margin: 18px 0;
+    }
+
+    .recruitment-banner h1 {
+        font-size: 23px;
+    }
+
+    .recruitment-banner h2 {
+        font-size: 19px;
+    }
+
+    .recruitment-banner h3 {
+        font-size: 16px;
+    }
+
+    .recruitment-banner .salary {
+        padding: 17px;
+    }
+
+    .recruitment-banner .amount {
+        font-size: 31px;
+    }
+
+    .recruitment-banner .contact {
+        padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .recruitment-banner {
+        animation: bannerFadeIn .6s ease both;
+    }
+
+    @keyframes bannerFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
 </style>
+
 </head>
 <body>
 
