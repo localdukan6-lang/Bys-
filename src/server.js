@@ -604,15 +604,16 @@ app.post(
         // ------------------------------------------
 
         if (
-            !data.name ||
-            !data.fatherName ||
-            !validMobile(data.mobile) ||
-            !data.state ||
-            !data.district ||
-            !data.address ||
-            !data.qualification ||
-            !data.experience ||
-            !data.workType
+         !data.name ||
+        !data.fatherName ||
+        !validMobile(data.mobile) ||
+        !data.state ||
+         !data.district ||
+         !data.city ||
+         !data.address ||
+         !data.qualification ||
+         !data.workType
+
         ) {
             return res.status(400).json({
                 message: "Please enter all required details correctly."
