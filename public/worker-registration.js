@@ -21,6 +21,18 @@ document.addEventListener("DOMContentLoaded", () => {
     let isSubmitting = false;
 
     // ------------------------------------------
+    // AADHAAR INPUT - ONLY 12 DIGITS
+    // ------------------------------------------
+
+    const aadhaarInput = form.elements.namedItem("aadhaar");
+
+    if (aadhaarInput) {
+        aadhaarInput.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "").slice(0, 12);
+        });
+    }
+
+    // ------------------------------------------
     // MESSAGE
     // ------------------------------------------
 
@@ -70,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ------------------------------------------
-    // COLLECT ALL HTML FIELDS
+    // COLLECT HTML FIELDS
     // ------------------------------------------
 
     function collectFormFields() {
@@ -86,7 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             else if (element.type === "radio") {
-
                 if (element.checked) {
                     fields[element.name] = element.value;
                 }
@@ -133,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return {
 
             // FORM INFORMATION
-            formType: formType,
+            formType,
             recruitmentLocation: locationMap[formType] || "General",
 
             // PERSONAL INFORMATION
@@ -148,6 +159,9 @@ document.addEventListener("DOMContentLoaded", () => {
             category: getValue("category"),
             otherCategory: getValue("otherCategory"),
             nationality: getValue("nationality"),
+
+            // AADHAAR - Sent to server for encryption
+            aadhaar: getValue("aadhaar").replace(/\D/g, ""),
 
             // CONTACT INFORMATION
             mobile: cleanNumber(getValue("mobile")),
@@ -171,7 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
             course: getValue("course"),
             institute: getValue("institute"),
             collegeName: getValue("collegeName"),
-            collegeContact: collegeContact,
+            collegeContact,
             passingYear: getValue("passingYear"),
             percentage: getValue("percentage"),
 
@@ -203,7 +217,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         showMessage("");
 
-        // HTML REQUIRED VALIDATION
         if (!form.checkValidity()) {
             form.reportValidity();
             return;
@@ -221,6 +234,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!allowedTypes.includes(data.formType)) {
             showMessage("Invalid Registration Form Type.", "error");
+            return;
+        }
+
+        // AADHAAR VALIDATION
+        if (!/^\d{12}$/.test(data.aadhaar)) {
+            showMessage("कृपया सही 12 अंकों का Aadhaar Number दर्ज करें।", "error");
             return;
         }
 
@@ -341,14 +360,11 @@ document.addEventListener("DOMContentLoaded", () => {
             // RESET FORM
             form.reset();
 
-            // UPDATE OTHER FIELDS
             form.querySelectorAll("select").forEach(select => {
                 select.dispatchEvent(
                     new Event("change", { bubbles: true })
                 );
             });
-
-            console.log("Registration Successful:", result);
 
         } catch (error) {
 
