@@ -376,8 +376,20 @@ BYS ASSOCIATE JOB
 <div class="field"><label>Course / Trade / Stream</label><input type="text" name="course" maxlength="150" placeholder="Example: Electrical Engineering"></div>
 <div class="field"><label>Board / University / Institute</label><input type="text" name="institute" maxlength="200" placeholder="Enter institute name"></div>
 <div class="field"><label>College / Institute Name *</label><input type="text" name="collegeName" id="collegeName" maxlength="200" placeholder="Enter College / School Name" required></div>
-<div class="field"><label>College / Institution Contact No. *</label><input type="text" name="collegeContact" id="collegeContact" maxlength="10" pattern="([6-9][0-9]{9}|N/A)" placeholder="Mobile Number or N/A" title="10 digit mobile number or N/A" required></div>
-<div class="field full"><div class="notice">📌 जिस कॉलेज/स्कूल से आपने पढ़ाई की है, वहां के Principal या Class Teacher का मोबाइल नंबर हो तो भरें, नहीं है तो N/A लिखें।</div></div>
+<div class="field">
+    <label>College / Institution Contact No. *</label>
+    <input
+        type="text"
+        name="collegeContact"
+        id="collegeContact"
+        maxlength="10"
+        pattern="([6-9][0-9]{9}|N/A|n/a|Na)"
+        placeholder="Mobile Number or N/A"
+        title="Enter 10 digit mobile number or N/A"
+        style="ime-mode: disabled;"
+        required
+    >
+</div><div class="field full"><div class="notice">📌 जिस कॉलेज/स्कूल से आपने पढ़ाई की है, वहां के Principal या Class Teacher का मोबाइल नंबर हो तो भरें, नहीं है तो N/A लिखें।</div></div>
 <div class="field"><label>Passing Year</label><input type="number" name="passingYear" min="1950" max="2100" placeholder="Example: 2024"></div>
 <div class="field"><label>Percentage / CGPA</label><input type="text" name="percentage" maxlength="20" placeholder="Example: 75% or 8.2 CGPA"></div>
 </div>
