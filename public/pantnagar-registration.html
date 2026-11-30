@@ -372,8 +372,18 @@ Quess Corp Ltd.
 </div>
 
 <div class="field">
-<label>College / Institution Contact No. *</label>
-<input type="text" name="collegeContact" id="collegeContact" maxlength="10" pattern="([6-9][0-9]{9}|N/A)" placeholder="Mobile Number or N/A" title="10 digit mobile number or N/A" required>
+    <label>College / Institution Contact No. *</label>
+    <input
+        type="text"
+        name="collegeContact"
+        id="collegeContact"
+        maxlength="10"
+        pattern="([6-9][0-9]{9}|N/A)"
+        placeholder="Mobile Number or N/A"
+        title="Enter 10 digit mobile number or N/A"
+        required
+        autocomplete="off"
+    >
 </div>
 
 <div class="field full">
@@ -592,13 +602,23 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
     const collegeContact = document.getElementById("collegeContact");
-    collegeContact.addEventListener("input", function() {
-        if (this.value.toUpperCase() === "N/A") {
-            this.value = "N/A";
-        } else {
-            this.value = this.value.replace(/\D/g,"").slice(0,10);
-        }
-    });
+
+collegeContact.addEventListener("input", function () {
+    let value = this.value.toUpperCase();
+
+    // N/A typing allow karein
+    if ("N/A".startsWith(value)) {
+        this.value = value;
+    }
+    // Number typing allow karein
+    else if (/^[0-9]*$/.test(value)) {
+        this.value = value.slice(0, 10);
+    }
+    // Galat characters hata dein
+    else {
+        this.value = value.replace(/[^0-9]/g, "").slice(0, 10);
+    }
+});
 
     const pincode = form.querySelector('[name="pincode"]');
     pincode.addEventListener("input", function() {
