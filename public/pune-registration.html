@@ -33,7 +33,7 @@
     margin:15px 0;
 }
 .recruitment-banner .amount{
-    font-size:32px;
+    font-size:30px;
     font-weight:800;
     color:#a7f3d0;
 }
@@ -51,6 +51,11 @@
     border-radius:10px;
     margin-top:18px;
     font-weight:bold;
+}
+.salary-year{
+    border-top:1px solid #ffffff55;
+    padding-top:12px;
+    margin-top:15px;
 }
 .field[hidden]{display:none!important}
 
@@ -89,28 +94,50 @@
         सभी जानकारी सही-सही दर्ज करें।
     </div>
 
+    <!-- SALARY STRUCTURE -->
+
     <div class="salary">
-        <h2>💰 Monthly & Yearly Stipend / Earning Structure</h2>
 
-        <div class="amount">₹19,850/- तक प्रति माह</div>
+        <h2>💰 Monthly Stipend Structure</h2>
 
-        <p><strong>Monthly Structure:</strong></p>
-        <p>Fixed Stipend: ₹17,350/-</p>
-        <p>Attendance Bonus: ₹1,500/-</p>
-        <p>Retention Bonus: ₹1,000/-</p>
-        <strong>Total: ₹19,850/- प्रति माह तक</strong>
+        <div class="salary-year">
+            <h3>प्रथम वर्ष (1st Year)</h3>
+            <div class="amount">₹19,850/-</div>
+            <p>Fixed Stipend: ₹17,350/-</p>
+            <p>Attendance Bonus: ₹1,500/-</p>
+            <p>Retention Bonus: ₹1,000/-</p>
+            <strong>Total: ₹19,850/- प्रति माह तक</strong>
+            <p><strong>Yearly Total: ₹2,38,200/- तक</strong></p>
+        </div>
 
-        <hr>
+        <div class="salary-year">
+            <h3>द्वितीय वर्ष (2nd Year)</h3>
+            <div class="amount">₹21,200/-</div>
+            <p>Fixed Stipend: ₹18,700/-</p>
+            <p>Attendance Bonus: ₹1,500/-</p>
+            <p>Retention Bonus: ₹1,000/-</p>
+            <strong>Total: ₹21,200/- प्रति माह तक</strong>
+            <p><strong>Yearly Total: ₹2,54,400/- तक</strong></p>
+        </div>
 
-        <p><strong>📅 Yearly Earning Structure (12 Months):</strong></p>
-        <p>Fixed Stipend: ₹2,08,200/-</p>
-        <p>Attendance Bonus: ₹18,000/-</p>
-        <p>Retention Bonus: ₹12,000/-</p>
+        <div class="salary-year">
+            <h3>तृतीय वर्ष (3rd Year)</h3>
+            <div class="amount">₹22,550/-</div>
+            <p>Fixed Stipend: ₹20,050/-</p>
+            <p>Attendance Bonus: ₹1,500/-</p>
+            <p>Retention Bonus: ₹1,000/-</p>
+            <strong>Total: ₹22,550/- प्रति माह तक</strong>
+            <p><strong>Yearly Total: ₹2,70,600/- तक</strong></p>
+        </div>
 
-        <div class="amount">₹2,38,200/- तक प्रति वर्ष</div>
+        <div class="warning">
+            Note: प्रत्येक वर्ष Fixed Stipend में ₹1,350/- की वृद्धि मानकर
+            यह गणना की गई है। Attendance Bonus और Retention Bonus
+            निर्धारित शर्तों एवं पात्रता के अनुसार मिलेंगे।
+            वार्षिक राशि 12 महीने के भुगतान के आधार पर है।
+            वास्तविक Stipend एवं भुगतान की पुष्टि भर्ती टीम से करें।
+        </div>
 
-        <strong>Total Yearly Earning: ₹2,38,200/- तक</strong>
-        <p><small>नोट: वार्षिक गणना 12 महीने तक सभी भुगतान मिलने की स्थिति पर आधारित है। वास्तविक भुगतान पात्रता, उपस्थिति एवं भर्ती की शर्तों के अनुसार होगा।</small></p>
     </div>
 
     <h3>⭐ सुविधाएं एवं लाभ</h3>
@@ -162,14 +189,13 @@
 
 </div>
 
+<p style="text-align:center;font-weight:bold;margin-top:20px">
+    Recruitment Assistance<br>
+    Tata Motors Pune, Maharashtra<br>
+    BYS ASSOCIATE JOB
+</p>
 
-    <p style="text-align:center;font-weight:bold;margin-top:20px">
-        Recruitment Assistance<br>
-        Tata Motors Pune, Maharashtra<br>
-        BYS ASSOCIATE JOB
-    </p>
-
-</div>
+<!-- REGISTRATION FORM -->
 
 <div class="form-heading">
     <h1>Worker Registration</h1>
@@ -192,20 +218,20 @@
 
     <div class="field">
         <label>Full Name *</label>
-        <input type="text" name="name" id="name" maxlength="100"
-        autocomplete="name" placeholder="Enter full name" required>
+        <input type="text" name="name" id="name"
+        maxlength="100" placeholder="Enter full name" required>
     </div>
 
     <div class="field">
         <label>Father's Name *</label>
-        <input type="text" name="fatherName" maxlength="100"
-        placeholder="Enter father's name" required>
+        <input type="text" name="fatherName"
+        maxlength="100" placeholder="Enter father's name" required>
     </div>
 
     <div class="field">
         <label>Mother's Name</label>
-        <input type="text" name="motherName" maxlength="100"
-        placeholder="Enter mother's name">
+        <input type="text" name="motherName"
+        maxlength="100" placeholder="Enter mother's name">
     </div>
 
     <div class="field">
@@ -265,7 +291,8 @@
 
     <div class="field">
         <label>Nationality</label>
-        <input type="text" name="nationality" value="Indian" maxlength="50">
+        <input type="text" name="nationality"
+        value="Indian" maxlength="50">
     </div>
 
 </div>
@@ -303,17 +330,7 @@
     <div class="field">
         <label>Email Address</label>
         <input type="email" name="email" id="email"
-        maxlength="150" placeholder="example@gmail.com"
-        autocomplete="email">
-    </div>
-
-    <div class="field">
-        <label>Aadhaar Number *</label>
-        <input type="text" name="aadhaar" id="aadhaar"
-        maxlength="12" minlength="12" inputmode="numeric"
-        pattern="[0-9]{12}"
-        placeholder="Enter 12 digit Aadhaar number"
-        autocomplete="off" required>
+        maxlength="150" placeholder="example@gmail.com">
     </div>
 
 </div>
@@ -333,7 +350,7 @@
     <div class="field">
         <label>State *</label>
         <input type="text" name="state" id="state"
-        value="Maharashtra" maxlength="100" required>
+        maxlength="100" placeholder="Enter state" required>
     </div>
 
     <div class="field">
@@ -360,16 +377,15 @@
 
     <div class="field">
         <label>PIN Code *</label>
-        <input type="text" name="pincode" maxlength="6"
-        minlength="6" inputmode="numeric"
+        <input type="text" name="pincode"
+        maxlength="6" minlength="6" inputmode="numeric"
         pattern="[0-9]{6}" placeholder="6 digit PIN code" required>
     </div>
 
     <div class="field full">
         <label>Full Address *</label>
         <textarea name="address" id="address" rows="3"
-        maxlength="500"
-        placeholder="House number, street, village, post, etc."
+        maxlength="500" placeholder="Enter full address"
         required></textarea>
     </div>
 
@@ -421,8 +437,7 @@
 
     <div class="field">
         <label>Board / University / Institute</label>
-        <input type="text" name="institute" maxlength="200"
-        placeholder="Enter institute name">
+        <input type="text" name="institute" maxlength="200">
     </div>
 
     <div class="field">
@@ -461,59 +476,70 @@
 
 </div>
 
-<!-- 5. WORK EXPERIENCE -->
+<!-- 5. ADDITIONAL DETAILS -->
 
-<h3>5. Work Experience</h3>
+<h3>5. Additional Details</h3>
+
+<div class="form-grid">
+
+    <div class="field full">
+        <label>Aadhaar Number *</label>
+        <input
+            type="text"
+            id="aadhaar"
+            name="aadhaar"
+            placeholder="Enter 12-digit Aadhaar Number"
+            maxlength="12"
+            minlength="12"
+            inputmode="numeric"
+            pattern="[0-9]{12}"
+            autocomplete="off"
+            required
+        >
+    </div>
+
+    <div class="field full">
+        <label>Interview Location *</label>
+        <input type="text" name="interviewLocation"
+        value="Tata Motors Pune, Maharashtra"
+        maxlength="200" required>
+    </div>
+
+    <div class="field">
+        <label>इंटरव्यू के लिए TATA के गेट पर पहुंचने का समय चुनें *</label>
+        <select id="gateReachingTime" name="gateReachingTime" required>
+            <option value="">-- पहुंचने का समय चुनें --</option>
+            <option value="08:00 AM">8:00 AM</option>
+            <option value="08:30 AM">8:30 AM</option>
+            <option value="09:00 AM">9:00 AM</option>
+            <option value="09:30 AM">9:30 AM</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="10:30 AM">10:30 AM</option>
+            <option value="11:00 AM">11:00 AM</option>
+        </select>
+    </div>
+
+</div>
+
+<!-- 6. INDUSTRY INFORMATION -->
+
+<h3>6. Industry Information</h3>
 
 <div class="form-grid">
 
     <div class="field">
-        <label>Experience *</label>
-        <select name="experience" id="experience" required>
-            <option value="">Select Experience</option>
-            <option value="Fresher">Fresher</option>
-            <option value="Less than 1 Year">Less than 1 Year</option>
-            <option value="1-2 Years">1-2 Years</option>
-            <option value="2-5 Years">2-5 Years</option>
-            <option value="5-10 Years">5-10 Years</option>
-            <option value="More than 10 Years">More than 10 Years</option>
-        </select>
-    </div>
-
-    <div class="field">
-        <label>Current Employment Status</label>
-        <select name="employmentStatus">
-            <option value="">Select Status</option>
-            <option value="Working">Currently Working</option>
-            <option value="Not Working">Not Working</option>
-            <option value="Self Employed">Self Employed</option>
-            <option value="Student">Student</option>
-        </select>
-    </div>
-
-    <div class="field">
-        <label>Previous / Current Company</label>
-        <input type="text" name="company" maxlength="150">
-    </div>
-
-    <div class="field">
-        <label>Previous Designation</label>
-        <input type="text" name="designation" maxlength="150">
-    </div>
-
-    <div class="field">
-        <label>Experience Industry</label>
+        <label>Preferred Industry</label>
         <select name="industry" id="industry">
             <option value="">Select Industry</option>
+            <option value="Automobile">Automobile</option>
             <option value="Manufacturing">Manufacturing</option>
             <option value="Electronics">Electronics</option>
             <option value="Electrical">Electrical</option>
-            <option value="IT & Software">IT & Software</option>
-            <option value="Construction">Construction</option>
+            <option value="Mechanical">Mechanical</option>
+            <option value="IT / Software">IT / Software</option>
+            <option value="Logistics">Logistics</option>
             <option value="Retail">Retail</option>
-            <option value="Education">Education</option>
-            <option value="Healthcare">Healthcare</option>
-            <option value="Automobile">Automobile</option>
+            <option value="Banking">Banking</option>
             <option value="Other">Other</option>
         </select>
     </div>
@@ -525,9 +551,9 @@
 
 </div>
 
-<!-- 6. JOB PREFERENCE -->
+<!-- 7. JOB PREFERENCE -->
 
-<h3>6. Job Preference</h3>
+<h3>7. Job Preference</h3>
 
 <div class="form-grid">
 
@@ -535,6 +561,7 @@
         <label>Preferred Work Type *</label>
         <select name="workType" id="workType" required>
             <option value="">Select Work Type</option>
+            <option value="Trainee">Trainee</option>
             <option value="Private Job">Private Job</option>
             <option value="Government Job">Government Job</option>
             <option value="Factory Job">Factory Job</option>
@@ -555,7 +582,7 @@
     </div>
 
     <div class="field" id="workTypeOtherBox" hidden>
-        <label>Enter Preferred Work Type *</label>
+        <label>Enter Work Type *</label>
         <input type="text" name="otherWorkType" maxlength="150">
     </div>
 
@@ -565,72 +592,9 @@
         maxlength="200" placeholder="Example: Pune, Maharashtra">
     </div>
 
-    <div class="field">
-        <label>Expected Salary (Monthly)</label>
-        <input type="number" name="expectedSalary"
-        min="0" max="10000000">
-    </div>
-
-    <div class="field">
-        <label>Preferred Job Shift</label>
-        <select name="preferredShift">
-            <option value="">Select Shift</option>
-            <option value="Day Shift">Day Shift</option>
-            <option value="Night Shift">Night Shift</option>
-            <option value="Rotational Shift">Rotational Shift</option>
-            <option value="Any Shift">Any Shift</option>
-        </select>
-    </div>
-
-    <div class="field">
-        <label>Ready to Relocate?</label>
-        <select name="relocation">
-            <option value="">Select</option>
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-            <option value="Depends">Depends on Location</option>
-        </select>
-    </div>
-
 </div>
 
-<!-- 7. INTERVIEW INFORMATION -->
-
-<h3>7. Interview Information</h3>
-
-<div class="form-grid">
-
-    <div class="field">
-        <label>Interview Location *</label>
-        <input type="text" name="interviewLocation"
-        value="Tata Motors Pune, Maharashtra" maxlength="200" required>
-    </div>
-
-    <div class="field">
-        <label>Gate Reaching Time *</label>
-        <select name="gateReachingTime" id="gateReachingTime" required>
-            <option value="">इंटरव्यू के लिए पहुंचने का समय चुनें</option>
-            <option value="08:00 AM">08:00 AM</option>
-            <option value="08:30 AM">08:30 AM</option>
-            <option value="09:00 AM">09:00 AM</option>
-            <option value="09:30 AM">09:30 AM</option>
-            <option value="10:00 AM">10:00 AM</option>
-            <option value="10:30 AM">10:30 AM</option>
-            <option value="11:00 AM">11:00 AM</option>
-        </select>
-    </div>
-
-    <div class="field full">
-        <div class="notice">
-            📌 यह समय आपकी पसंद के अनुसार दर्ज किया जाएगा।
-            वास्तविक Interview Date, Reporting Time और Gate की पुष्टि
-            भर्ती टीम से प्राप्त निर्देशों के अनुसार ही करें।
-        </div>
-    </div>
-
-</div>
-
-<!-- 8. SKILLS -->
+<!-- 8. SKILLS & ADDITIONAL INFORMATION -->
 
 <h3>8. Skills & Additional Information</h3>
 
@@ -638,12 +602,14 @@
 
     <div class="field full">
         <label>Skills / Special Knowledge</label>
-        <textarea name="skills" rows="3" maxlength="1000"></textarea>
+        <textarea name="skills" rows="3" maxlength="1000"
+        placeholder="Enter your skills"></textarea>
     </div>
 
     <div class="field full">
         <label>Additional Information</label>
-        <textarea name="message" rows="3" maxlength="1000"></textarea>
+        <textarea name="message" rows="3" maxlength="1000"
+        placeholder="Enter additional information"></textarea>
     </div>
 
 </div>
@@ -657,9 +623,9 @@
     value="Yes" required>
 
     <label for="consent">
-        मैं पुष्टि करता/करती हूँ कि मेरे द्वारा दी गई जानकारी सही है।
-        BYS ASSOCIATE JOB मेरी जानकारी का उपयोग नौकरी से संबंधित संपर्क
-        और रोजगार के अवसरों के लिए कर सकता है।
+        मैं घोषणा करता/करती हूँ कि मेरे द्वारा दी गई सभी जानकारी सही है।
+        मैं दिए गए निर्धारित समय पर कंपनी के बताए गए इंटरव्यू स्थान पर
+        पहुंच जाऊंगा / जाऊंगी और भर्ती प्रक्रिया के सभी निर्देशों का पालन करूंगा / करूंगी।
     </label>
 </div>
 
@@ -668,6 +634,7 @@
 <div id="formMessage" role="status" aria-live="polite"></div>
 
 </form>
+
 </section>
 </main>
 
@@ -683,7 +650,7 @@ document.addEventListener("DOMContentLoaded", function(){
     document.getElementById("year").textContent =
         new Date().getFullYear();
 
-    // OTHER FIELD HANDLING
+    // SHOW / HIDE OTHER FIELDS
 
     function setupOther(selectId, boxId, inputName){
 
@@ -734,7 +701,7 @@ document.addEventListener("DOMContentLoaded", function(){
         }
     });
 
-    // AADHAAR NUMBER VALIDATION
+    // AADHAAR INPUT VALIDATION
 
     const aadhaar = document.getElementById("aadhaar");
 
@@ -742,7 +709,7 @@ document.addEventListener("DOMContentLoaded", function(){
         this.value = this.value.replace(/\D/g,"").slice(0,12);
     });
 
-    // COLLEGE CONTACT: NUMBER OR N/A
+    // COLLEGE CONTACT: 10 DIGIT NUMBER OR N/A
 
     const collegeContact = document.getElementById("collegeContact");
 
@@ -761,7 +728,7 @@ document.addEventListener("DOMContentLoaded", function(){
         }
     });
 
-    // PINCODE VALIDATION
+    // PIN CODE VALIDATION
 
     const pincode = form.querySelector('[name="pincode"]');
 
@@ -769,7 +736,7 @@ document.addEventListener("DOMContentLoaded", function(){
         this.value = this.value.replace(/\D/g,"").slice(0,6);
     });
 
-    // DATE LIMITS
+    // DATE VALIDATION
 
     const today = new Date();
 
