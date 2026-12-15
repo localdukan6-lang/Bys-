@@ -1,6 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102a56">
@@ -13,6 +16,120 @@
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* HERO TYPEWRITER */
+
+.hero-overlay h2 {
+    min-height: 1.3em;
+}
+
+.typing-cursor {
+    display: inline-block;
+    color: #ffb000;
+    font-weight: bold;
+    animation: blinkCursor 0.7s infinite;
+}
+
+@keyframes blinkCursor {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* GOVERNMENT JOBS */
+
+.government-jobs {
+    background: #ffffff;
+    border: 2px solid #173d75;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 25px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.government-jobs h2 {
+    background: #102a56;
+    color: #ffffff;
+    padding: 16px;
+    margin: -22px -22px 15px;
+    border-radius: 9px 9px 0 0;
+    font-size: 22px;
+}
+
+.gov-subtitle {
+    color: #555;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.government-jobs .link-list a {
+    display: block;
+    padding: 12px;
+    margin-bottom: 9px;
+    background: #f0f5ff;
+    border-left: 4px solid #173d75;
+    border-radius: 5px;
+    color: #102a56;
+    text-decoration: none;
+}
+
+/* PRIVATE JOBS */
+
+.private-jobs {
+    background: #ffffff;
+    border: 2px solid #e58a25;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 25px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.private-jobs h2 {
+    background: #e58a25;
+    color: #ffffff;
+    padding: 16px;
+    margin: -22px -22px 15px;
+    border-radius: 9px 9px 0 0;
+    font-size: 22px;
+}
+
+.private-subtitle {
+    color: #555;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.private-jobs .link-list a {
+    display: block;
+    padding: 12px;
+    margin-bottom: 9px;
+    background: #fff7ed;
+    border-left: 4px solid #e58a25;
+    border-radius: 5px;
+    color: #713f12;
+    text-decoration: none;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px) {
+
+    .government-jobs,
+    .private-jobs {
+        padding: 15px;
+    }
+
+    .government-jobs h2,
+    .private-jobs h2 {
+        margin: -15px -15px 12px;
+        font-size: 18px;
+    }
+
+}
+
+</style>
 
 </head>
 
@@ -32,10 +149,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         <a href="contact.html">Contact Us</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="disclaimer.html">Disclaimer</a>
-        <a href="worker-registration.html">
-    Worker Registration
-        </a>
-        <a href="admin.html">Admin </a>
+        <a href="worker-registration.html">Worker Registration</a>
+        <a href="admin.html">Admin</a>
     </div>
 
 </div>
@@ -62,28 +177,49 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     <a href="index.html" class="menu-title">
         <i class="fa fa-home"></i> Home
     </a>
-     <a href="tata-motors-registration.html" class="tata-job-btn">
-    <i class="fa fa-car"></i> TATA MOTORS JOB
-     </a>
+
+    <a href="tata-motors-registration.html" class="tata-job-btn">
+        <i class="fa fa-car"></i> TATA MOTORS JOB
+    </a>
+
     <a href="#latest-jobs">Latest Jobs</a>
+
+    <a href="#government-jobs">Government Jobs</a>
+
+    <a href="#private-jobs">Private Jobs</a>
+
     <a href="#jobs-10th">10th Jobs</a>
+
     <a href="#jobs-12th">12th Jobs</a>
+
     <a href="#jobs-iti">ITI Jobs</a>
+
     <a href="#jobs-diploma">Diploma Jobs</a>
+
     <a href="#jobs-uneducated">अनपढ़ Jobs</a>
+
     <a href="#jobs-graduate">Graduate Jobs</a>
+
     <a href="#jobs-bsc">B.Sc Jobs</a>
+
     <a href="#jobs-bcom">B.Com Jobs</a>
+
     <a href="#jobs-ba">B.A Jobs</a>
+
     <a href="#jobs-btech">B.Tech Jobs</a>
+
     <a href="#jobs-postgraduate">PG Jobs</a>
+
     <a href="#jobs-other">Other Jobs</a>
-    <a href="#search"><i class="fa fa-search"></i></a>
+
+    <a href="#search">
+        <i class="fa fa-search"></i>
+    </a>
 
 </nav>
 
 
-<!-- HERO BANNER IMAGE -->
+<!-- HERO BANNER -->
 
 <section class="hero">
 
@@ -95,7 +231,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
     <div class="hero-overlay">
 
-        <h2>Find Your Dream Job</h2>
+        <h2>
+            <span id="typingText"></span>
+            <span class="typing-cursor">|</span>
+        </h2>
 
         <p>Latest Government & Private Job Updates</p>
 
@@ -139,6 +278,50 @@ BYS ASSOCIATE JOB – Latest Jobs According to Qualification
     <div id="jobListLatest" class="link-list">
 
         <p>Loading Latest Jobs...</p>
+
+    </div>
+
+</section>
+
+
+<!-- GOVERNMENT JOBS -->
+
+<section class="government-jobs" id="government-jobs">
+
+    <h2>
+        <i class="fa fa-landmark"></i>
+        Government Jobs – सरकारी नौकरियां
+    </h2>
+
+    <p class="gov-subtitle">
+        Latest Government Recruitment & Vacancy Updates
+    </p>
+
+    <div id="jobListGovernment" class="link-list">
+
+        <p>Loading Government Jobs...</p>
+
+    </div>
+
+</section>
+
+
+<!-- PRIVATE JOBS -->
+
+<section class="private-jobs" id="private-jobs">
+
+    <h2>
+        <i class="fa fa-building"></i>
+        Private Jobs – प्राइवेट नौकरियां
+    </h2>
+
+    <p class="private-subtitle">
+        Latest Private Company Jobs & Recruitment Updates
+    </p>
+
+    <div id="jobListPrivate" class="link-list">
+
+        <p>Loading Private Jobs...</p>
 
     </div>
 
@@ -524,6 +707,75 @@ BYS ASSOCIATE JOB – Latest Jobs According to Qualification
 
 document.getElementById("year").textContent =
 new Date().getFullYear();
+
+</script>
+
+
+<!-- TYPEWRITER ANIMATION -->
+
+<script>
+
+(function () {
+
+    const typingElement = document.getElementById("typingText");
+
+    if (!typingElement) return;
+
+    const typingWords = [
+        "Find Your Dream Job",
+        "Find Your Career",
+        "Get Your Best Job",
+        "Build Your Future"
+    ];
+
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeAnimation() {
+
+        const currentWord = typingWords[wordIndex];
+
+        if (!deleting) {
+
+            typingElement.textContent =
+                currentWord.substring(0, charIndex + 1);
+
+            charIndex++;
+
+            if (charIndex === currentWord.length) {
+
+                deleting = true;
+
+                setTimeout(typeAnimation, 1800);
+
+                return;
+            }
+
+        } else {
+
+            typingElement.textContent =
+                currentWord.substring(0, charIndex - 1);
+
+            charIndex--;
+
+            if (charIndex === 0) {
+
+                deleting = false;
+
+                wordIndex = (wordIndex + 1) % typingWords.length;
+
+            }
+
+        }
+
+        setTimeout(typeAnimation, deleting ? 45 : 100);
+
+    }
+
+    typeAnimation();
+
+})();
 
 </script>
 
