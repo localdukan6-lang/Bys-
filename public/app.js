@@ -1,6 +1,10 @@
+
 const API = "https://bys-9pma.onrender.com";
 
-// Current Year
+// ==========================================
+// CURRENT YEAR
+// ==========================================
+
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
@@ -8,7 +12,9 @@ if (yearElement) {
 }
 
 
-// ALL JOB CATEGORIES
+// ==========================================
+// QUALIFICATION CATEGORIES
+// ==========================================
 
 const categories = [
 
@@ -16,7 +22,7 @@ const categories = [
 
     { id: "jobList12th", names: ["12th", "12th pass", "intermediate", "inter"] },
 
-    { id: "jobListITI", names: ["iti"] },
+    { id: "jobListITI", names: ["iti", "industrial training institute"] },
 
     { id: "jobListDiploma", names: ["diploma", "polytechnic"] },
 
@@ -39,11 +45,13 @@ const categories = [
 ];
 
 
-// ESCAPE HTML
+// ==========================================
+// HTML ESCAPE
+// ==========================================
 
-function esc(s = "") {
+function esc(value = "") {
 
-    return String(s).replace(/[&<>"']/g, c => ({
+    return String(value).replace(/[&<>"']/g, char => ({
 
         "&": "&amp;",
         "<": "&lt;",
@@ -51,12 +59,14 @@ function esc(s = "") {
         '"': "&quot;",
         "'": "&#39;"
 
-    }[c]));
+    }[char]));
 
 }
 
 
+// ==========================================
 // NORMALIZE TEXT
+// ==========================================
 
 function normalize(value) {
 
@@ -68,7 +78,9 @@ function normalize(value) {
 }
 
 
-// JOB DATE SORTING
+// ==========================================
+// JOB DATE
+// ==========================================
 
 function getJobDate(job) {
 
@@ -81,40 +93,102 @@ function getJobDate(job) {
 }
 
 
-// JOB CARD
+// ==========================================
+// JOB CATEGORY TYPE
+// ==========================================
+
+function getJobType(job) {
+
+    return normalize(job.category);
+
+}
+
+
+// ==========================================
+// CHECK GOVERNMENT JOB
+// ==========================================
+
+function isGovernmentJob(job) {
+
+    const category = getJobType(job);
+
+    return (
+        category === "government" ||
+        category === "govt" ||
+        category === "gov" ||
+        category === "सरकारी" ||
+        category === "सरकारी नौकरी"
+    );
+
+}
+
+
+// ==========================================
+// CHECK PRIVATE JOB
+// ==========================================
+
+function isPrivateJob(job) {
+
+    const category = getJobType(job);
+
+    return (
+        category === "private" ||
+        category === "private job" ||
+        category === "प्राइवेट" ||
+        category === "प्राइवेट नौकरी"
+    );
+
+}
+
+
+// ==========================================
+// JOB CARD DESIGN
+// ==========================================
 
 function jobCard(job) {
+
+    const id = job._id || "";
+
+    const category = job.category || "Job";
+
+    const status = job.status || "Available";
 
     return `
 
         <div class="job-link">
 
-            <a href="job.html?id=${encodeURIComponent(job._id)}">
+            <a href="job.html?id=${encodeURIComponent(id)}">
 
-                <strong>${esc(job.title || "Untitled Job")}</strong>
+                <strong>
+                    ${esc(job.title || "Untitled Job")}
+                </strong>
 
             </a>
 
             <span class="job-meta">
 
                 <span class="badge">
-                    ${esc(job.category || "Job")}
+                    ${esc(category)}
                 </span>
 
                 <span class="badge">
-                    ${esc(job.status || "Available")}
+                    ${esc(status)}
                 </span>
 
                 ${job.qualification ? `
+
                     <span class="badge">
                         ${esc(job.qualification)}
                     </span>
+
                 ` : ""}
 
                 ${job.lastDate ? `
+
                     <span>
                         Last Date: ${esc(job.lastDate)}
                     </span>
+
                 ` : ""}
 
             </span>
@@ -126,24 +200,26 @@ function jobCard(job) {
 }
 
 
+// ==========================================
 // SHOW MESSAGE
+// ==========================================
 
 function showMessage(id, message) {
 
     const element = document.getElementById(id);
 
-    if (element) {
+    if (!element) return;
 
-        element.innerHTML = `
-            <p class="empty">${esc(message)}</p>
-        `;
-
-    }
+    element.innerHTML = `
+        <p class="empty">${esc(message)}</p>
+    `;
 
 }
 
 
+// ==========================================
 // QUALIFICATION MATCHING
+// ==========================================
 
 function matchesQualification(job, category) {
 
@@ -164,153 +240,114 @@ function matchesQualification(job, category) {
 }
 
 
-// CLEAR ALL JOB BOXES
+// ==========================================
+// DISPLAY JOBS IN BOX
+// ==========================================
 
-function clearAllBoxes() {
+function displayJobs(elementId, jobs, emptyMessage) {
 
-    const latest = document.getElementById("jobListLatest");
+    const element = document.getElementById(elementId);
 
-    if (latest) {
-        latest.innerHTML = "";
-    }
-
-    categories.forEach(category => {
-
-        const element = document.getElementById(category.id);
-
-        if (element) {
-            element.innerHTML = "";
-        }
-
-    });
-
-}
-
-
-// DISPLAY LATEST JOBS
-
-function displayLatestJobs(jobs) {
-
-    const latestElement = document.getElementById("jobListLatest");
-
-    if (!latestElement) return;
-
-    latestElement.innerHTML = "";
+    if (!element) return;
 
     if (!jobs.length) {
 
-        latestElement.innerHTML = `
-            <p class="empty">
-                No latest jobs available right now.
-            </p>
-        `;
+        showMessage(elementId, emptyMessage);
 
         return;
 
     }
 
-    jobs.forEach(job => {
-
-        latestElement.innerHTML += jobCard(job);
-
-    });
+    element.innerHTML = jobs.map(jobCard).join("");
 
 }
 
 
+// ==========================================
+// DISPLAY LATEST JOBS
+// ==========================================
+
+function displayLatestJobs(jobs) {
+
+    displayJobs(
+        "jobListLatest",
+        jobs,
+        "No latest jobs available right now."
+    );
+
+}
+
+
+// ==========================================
+// DISPLAY GOVERNMENT JOBS
+// ==========================================
+
+function displayGovernmentJobs(jobs) {
+
+    const governmentJobs = jobs.filter(isGovernmentJob);
+
+    displayJobs(
+        "jobListGovernment",
+        governmentJobs,
+        "No Government Jobs available right now."
+    );
+
+}
+
+
+// ==========================================
+// DISPLAY PRIVATE JOBS
+// ==========================================
+
+function displayPrivateJobs(jobs) {
+
+    const privateJobs = jobs.filter(isPrivateJob);
+
+    displayJobs(
+        "jobListPrivate",
+        privateJobs,
+        "No Private Jobs available right now."
+    );
+
+}
+
+
+// ==========================================
 // DISPLAY QUALIFICATION JOBS
+// ==========================================
 
 function displayQualificationJobs(jobs) {
 
     categories.forEach(category => {
 
-        const element = document.getElementById(category.id);
-
-        if (element) {
-            element.innerHTML = "";
-        }
-
-    });
-
-
-    jobs.forEach(job => {
-
-        const matchedCategories = categories.filter(category =>
+        const matchedJobs = jobs.filter(job =>
 
             matchesQualification(job, category)
 
         );
 
-        matchedCategories.forEach(category => {
-
-            const element = document.getElementById(category.id);
-
-            if (element) {
-
-                element.innerHTML += jobCard(job);
-
-            }
-
-        });
-
-    });
-
-
-    // EMPTY CATEGORY MESSAGE
-
-    categories.forEach(category => {
-
-        const element = document.getElementById(category.id);
-
-        if (element && !element.innerHTML.trim()) {
-
-            element.innerHTML = `
-                <p class="empty">
-                    No jobs available right now.
-                </p>
-            `;
-
-        }
+        displayJobs(
+            category.id,
+            matchedJobs,
+            "No jobs available right now."
+        );
 
     });
 
 }
 
 
-// MAIN LOAD JOBS FUNCTION
+// ==========================================
+// LOADING ALL BOXES
+// ==========================================
 
-async function loadJobs() {
-
-    const searchInput = document.getElementById("searchInput");
-
-    const categoryFilter = document.getElementById("categoryFilter");
-
-
-    const q = searchInput
-        ? searchInput.value.trim()
-        : "";
-
-
-    const selectedCategory = categoryFilter
-        ? categoryFilter.value
-        : "";
-
-
-    const params = new URLSearchParams();
-
-
-    if (q) {
-        params.set("q", q);
-    }
-
-    if (selectedCategory) {
-        params.set("category", selectedCategory);
-    }
-
-
-    // LOADING MESSAGE
+function showAllLoading() {
 
     showMessage("jobListLatest", "Loading Latest Jobs...");
+
+    showMessage("jobListGovernment", "Loading Government Jobs...");
+
+    showMessage("jobListPrivate", "Loading Private Jobs...");
 
     categories.forEach(category => {
 
@@ -318,93 +355,187 @@ async function loadJobs() {
 
     });
 
+}
+
+
+// ==========================================
+// ERROR IN ALL BOXES
+// ==========================================
+
+function showAllErrors(message) {
+
+    showMessage("jobListLatest", message);
+
+    showMessage("jobListGovernment", message);
+
+    showMessage("jobListPrivate", message);
+
+    categories.forEach(category => {
+
+        showMessage(category.id, message);
+
+    });
+
+}
+
+
+// ==========================================
+// MAIN API FUNCTION
+// ==========================================
+
+let isLoading = false;
+
+async function loadJobs() {
+
+    if (isLoading) return;
+
+    isLoading = true;
+
+    const searchInput = document.getElementById("searchInput");
+
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    const q = searchInput
+        ? searchInput.value.trim()
+        : "";
+
+    const selectedCategory = categoryFilter
+        ? categoryFilter.value
+        : "";
+
+    const params = new URLSearchParams();
+
+    if (q) {
+        params.set("q", q);
+    }
+
+    // Fetch all jobs so Government and Private
+    // boxes remain independent of the category filter.
+    // Search query is still sent to the API.
+
+    if (q) {
+        // q already included above
+    }
+
+    showAllLoading();
 
     try {
 
-        const res = await fetch(
-            `${API}/api/jobs?${params.toString()}`
-        );
+        const url = `${API}/api/jobs?${params.toString()}`;
 
-
-        const jobs = await res.json();
-
+        const res = await fetch(url, {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
 
         if (!res.ok) {
 
-            throw new Error(
-                jobs.message || "Could not load jobs"
-            );
+            throw new Error("Could not load jobs. Server error: " + res.status);
 
         }
 
+        const response = await res.json();
 
-        if (!Array.isArray(jobs)) {
+        // Support either an array or common API response objects.
 
-            throw new Error("Invalid jobs data received from server");
+        let jobs = Array.isArray(response)
+            ? response
+            : Array.isArray(response.jobs)
+                ? response.jobs
+                : Array.isArray(response.data)
+                    ? response.data
+                    : null;
+
+        if (!jobs) {
+
+            throw new Error("Invalid jobs data received from server.");
 
         }
 
+        // Remove invalid records.
 
-        // SORT NEWEST JOB FIRST
+        jobs = jobs.filter(job => job && typeof job === "object");
+
+        // Sort newest first.
 
         jobs.sort((a, b) => getJobDate(b) - getJobDate(a));
 
+        // Apply selected category to qualification
+        // and latest display only if user selected one.
 
-        // DISPLAY ALL JOBS IN LATEST SECTION
+        const filteredJobs = selectedCategory
+            ? jobs.filter(job =>
+                normalize(job.category) === normalize(selectedCategory)
+            )
+            : jobs;
 
-        displayLatestJobs(jobs);
+        // DISPLAY ALL JOBS
 
+        displayLatestJobs(filteredJobs);
 
-        // DISPLAY QUALIFICATION-WISE JOBS
+        // GOVERNMENT BOX
 
-        displayQualificationJobs(jobs);
+        displayGovernmentJobs(filteredJobs);
 
+        // PRIVATE BOX
 
-    } catch (error) {
+        displayPrivateJobs(filteredJobs);
+
+        // QUALIFICATION BOXES
+
+        displayQualificationJobs(filteredJobs);
+
+    }
+
+    catch (error) {
 
         console.error("Job Loading Error:", error);
 
-
-        showMessage(
-            "jobListLatest",
-            error.message || "Unable to load latest jobs."
+        showAllErrors(
+            error.message || "Unable to load jobs. Please try again later."
         );
 
+    }
 
-        categories.forEach(category => {
+    finally {
 
-            showMessage(
-                category.id,
-                error.message || "Please try again later."
-            );
-
-        });
+        isLoading = false;
 
     }
 
 }
 
 
+// ==========================================
 // SEARCH BUTTON
+// ==========================================
 
 const searchBtn = document.getElementById("searchBtn");
 
 if (searchBtn) {
 
-    searchBtn.addEventListener("click", loadJobs);
+    searchBtn.addEventListener("click", () => {
+
+        loadJobs();
+
+    });
 
 }
 
 
+// ==========================================
 // ENTER KEY SEARCH
+// ==========================================
 
 const searchInput = document.getElementById("searchInput");
 
 if (searchInput) {
 
-    searchInput.addEventListener("keydown", e => {
+    searchInput.addEventListener("keydown", event => {
 
-        if (e.key === "Enter") {
+        if (event.key === "Enter") {
 
             loadJobs();
 
@@ -415,23 +546,33 @@ if (searchInput) {
 }
 
 
-// GOVERNMENT / PRIVATE FILTER
+// ==========================================
+// CATEGORY FILTER
+// ==========================================
 
 const categoryFilter = document.getElementById("categoryFilter");
 
 if (categoryFilter) {
 
-    categoryFilter.addEventListener("change", loadJobs);
+    categoryFilter.addEventListener("change", () => {
+
+        loadJobs();
+
+    });
 
 }
 
 
-// INITIAL JOB LOADING
+// ==========================================
+// INITIAL LOAD
+// ==========================================
 
 loadJobs();
 
 
+// ==========================================
 // AUTO REFRESH EVERY 5 MINUTES
+// ==========================================
 
 setInterval(() => {
 
